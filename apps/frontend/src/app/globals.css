@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- YSH + Geist Design System ---- */
+:root {
+  /* Geist — tipografia via geist/font em layout.tsx */
+  --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui);
+  --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular);
+
+  /* Geist neutrals */
+  --geist-bg: #ffffff;
+  --geist-bg-soft: #fafafa;
+  --geist-elev: #ffffff;
+  --geist-border: #eaeaea;
+  --geist-fg: #111111;
+  --geist-fg-muted: #666666;
+  --geist-fg-subtle: #888888;
+
+  /* YSH palette (extraída do logo) */
+  --ysh-pink:  #FA2348;
+  --ysh-orange:#F95120;
+  --ysh-amber: #FB8304;
+  --ysh-gold:  #FAB013;
+  --ysh-cream: #F9DFCA;
+
+  /* Gradients */
+  --ysh-linear: linear-gradient(135deg,
+      var(--ysh-pink) 0%,
+      var(--ysh-orange) 30%,
+      var(--ysh-amber) 60%,
+      var(--ysh-gold) 85%,
+      var(--ysh-cream) 100%);
+  --ysh-conic: conic-gradient(from 90deg,
+      var(--ysh-pink), var(--ysh-orange), var(--ysh-amber), var(--ysh-gold), var(--ysh-pink));
+  --ysh-radial: radial-gradient(circle at 30% 50%,
+      var(--ysh-gold) 0%, var(--ysh-amber) 35%, var(--ysh-orange) 65%, var(--ysh-pink) 100%);
+
+  /* Shadows alinhadas ao Geist */
+  --geist-shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --geist-shadow-md: 0 6px 24px rgba(0,0,0,.06);
+
+  /* shadcn/ui compatibility tokens (mapped to Geist) */
+  --background: 0 0% 100%;
+  --foreground: 210 40% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 40% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 210 40% 8%;
+  --primary: 210 40% 8%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 210 40% 8%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 210 40% 8%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 210 40% 8%;
+  --radius: 0.5rem;
+
+  /* Sidebar tokens */
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+:root[data-theme="dark"] {
+  --geist-bg: #000000;
+  --geist-bg-soft: #0a0a0a;
+  --geist-elev: #111111;
+  --geist-border: #222222;
+  --geist-fg: #fafafa;
+  --geist-fg-muted: #9a9a9a;
+  --geist-fg-subtle: #7a7a7a;
+
+  /* shadcn/ui dark mode compatibility */
+  --background: 224 71% 4%;
+  --foreground: 213 31% 91%;
+  --card: 224 71% 4%;
+  --card-foreground: 213 31% 91%;
+  --popover: 224 71% 4%;
+  --popover-foreground: 213 31% 91%;
+  --primary: 213 31% 91%;
+  --primary-foreground: 224 71% 4%;
+  --secondary: 215 27.9% 16.9%;
+  --secondary-foreground: 213 31% 91%;
+  --muted: 215 27.9% 16.9%;
+  --muted-foreground: 217.9 10.6% 64.9%;
+  --accent: 215 27.9% 16.9%;
+  --accent-foreground: 213 31% 91%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 213 31% 91%;
+  --border: 215 27.9% 16.9%;
+  --input: 215 27.9% 16.9%;
+  --ring: 216 34% 17%;
+
+  --sidebar-background: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 240 4.8% 95.9%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+/* ---- Utilities de stroke/borda gradiente ---- */
+
+/* 1) Borda gradiente real (sem "dupla camada"), com máscara */
+.ysh-gradient-border {
+  position: relative;
+  border-radius: inherit;
+}
+.ysh-gradient-border::before {
+  content: "";
+  position: absolute; inset: 0;
+  padding: 1px;                      /* espessura da borda */
+  border-radius: inherit;
+  background: var(--ysh-linear);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;    /* Firefox */
+  pointer-events: none;
+}
+
+/* 2) Outline "stroke" no hover/foco */
+.ysh-outline:hover, .ysh-outline:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  background:
+    linear-gradient(var(--geist-bg), var(--geist-bg)) padding-box,
+    var(--ysh-linear) border-box;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+}
+
+/* 3) Texto/ícone com stroke gradiente (via background-clip) */
+.ysh-text-gradient {
+  background: var(--ysh-linear);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.markdown>* {
+  all: revert;
+}
+
+code {
+  white-space: pre-wrap !important;
+}
+
+/* Custom animation delays for chat loading dots */
+.animation-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
